@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Aljabar Interaktif</title>
+    <style>
+        /* --- CSS STYLING & ANIMASI --- */
+        :root {
+            --primary: #4A90E2;
+            --secondary: #2ECC71;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --accent: #E67E22;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), #357ABD);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background-color: var(--dark);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 14px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--primary);
+        }
+
+        main {
+            flex: 1;
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            margin: 15px 0 10px 0;
+            color: var(--dark);
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .btn-success { background-color: var(--secondary); }
+
+        /* Unsur Aljabar Interaktif */
+        .aljabar-box {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            background: #eef5fc;
+            border-radius: 8px;
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+
+        .clickable {
+            cursor: pointer;
+            padding: 2px 8px;
+            border-radius: 4px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .clickable:hover {
+            background-color: #ffeaa7;
+            transform: scale(1.1);
+        }
+
+        .popover {
+            background-color: #fff9e6;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Form & Pola */
+        .card-box {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            padding: 8px;
+            width: 80px;
+            text-align: center;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Opsi Pilihan Ganda */
+        .options-container {
+            margin: 15px 0;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover {
+            background: #f0f0f0;
+            border-color: #999;
+        }
+
+        .correct { background-color: #d4edda !important; border-color: #c3e6cb !important; color: #155724; }
+        .wrong { background-color: #f8d7da !important; border-color: #f5c6cb !important; color: #721c24; }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--dark);
+            color: white;
+            margin-top: auto;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Belajar Aljabar Interaktif</h1>
+        <p>Mengenal Variabel, Koefisien, dan Operasi Aljabar</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('beranda')" id="nav-beranda" class="active">Beranda</button>
+        <button onclick="showSection('materi')" id="nav-materi">Menu Materi</button>
+        <button onclick="showSection('simulasi')" id="nav-simulasi">Simulasi</button>
+        <button onclick="showSection('game')" id="nav-game">Game</button>
+        <button onclick="showSection('quiz')" id="nav-quiz">Quiz</button>
+    </nav>
+
+    <main>
+        <section id="beranda" class="section active">
+            <h2>Selamat Datang!</h2>
+            <p style="font-size: 18px; color: #555;">Selamat datang di Media Pembelajaran Interaktif Aljabar.</p>
+            <div class="card-box" style="border-left-color: var(--secondary);">
+                <h3>Tujuan Pembelajaran:</h3>
+                <p>Mari belajar mengenal bentuk aljabar, operasi hitung, dan penyelesaian soal dengan cara yang menyenangkan dan interaktif.</p>
+            </div>
+            <button class="btn btn-success" onclick="showSection('materi')">Mulai Belajar →</button>
+        </section>
+
+        <section id="materi" class="section">
+            <h2>Menu Materi Aljabar</h2>
+            
+            <h3>A. Pengenalan Aljabar</h3>
+            <p>Aljabar adalah cabang matematika yang menggunakan simbol atau huruf (variabel) untuk mewakili bilangan atau nilai yang belum diketahui.</p>
+            <p><strong>Klik elemen bentuk aljabar di bawah ini untuk melihat penjelasannya:</strong></p>
+            
+            <div class="aljabar-box">
+                <span class="clickable" onclick="showExplanation('koefisien', '3 = Koefisien (Angka yang mengalikan variabel)')" style="color: #e74c3c;">3</span><span class="clickable" onclick="showExplanation('variabel', 'x = Variabel (Simbol/huruf yang mewakili nilai tersembunyi)')" style="color: #2980b9;">x</span> <span style="color: #7f8c8d;">+</span> <span class="clickable" onclick="showExplanation('konstanta', '5 = Konstanta (Nilai tetap yang tidak memiliki variabel)')" style="color: #27ae60;">5</span>
+            </div>
+            <div id="materi-feedback" class="popover"></div>
+
+            <hr style="margin:25px 0; border: 0; border-top: 1px solid #ddd;">
+
+            <h3>B. Suku Aljabar</h3>
+            <p>Suku adalah bagian dari bentuk aljabar yang dipisahkan oleh tanda operasi penjumlahan atau pengurangan.</p>
+            <div class="card-box">
+                <p>Contoh: <strong>4x + 7y - 5</strong></p>
+                <p>Memiliki 3 suku, yaitu:</p>
+                <ul>
+                    <li><strong>4x</strong> &rarr; suku pertama</li>
+                    <li><strong>7y</strong> &rarr; suku kedua</li>
+                    <li><strong>-5</strong> &rarr; suku ketiga</li>
+                </ul>
+            </div>
+
+            <hr style="margin:25px 0; border: 0; border-top: 1px solid #ddd;">
+
+            <h3>C. Operasi Aljabar</h3>
+            <p>Operasi hitung aljabar hanya bisa dilakukan menyederhanakan suku-suku yang sejenis.</p>
+            <div class="card-box">
+                <p><strong>1. Penjumlahan:</strong> 3x + 5x = <strong>8x</strong></p>
+                <p><strong>2. Pengurangan:</strong> 7a - 3a = <strong>4a</strong></p>
+                <p><strong>3. Perkalian:</strong> 2(x + 3) = 2(x) + 2(3) = <strong>2x + 6</strong></p>
+            </div>
+        </section>
+
+        <section id="simulasi" class="section">
+            <h2>Simulasi Interaktif</h2>
+            <p>Perhatikan soal bentuk aljabar berikut, lalu tentukan bagian-bagian unsurnya!</p>
+            
+            <div class="aljabar-box" style="color: var(--dark);">5x + 8</div>
+
+            <div class="card-box">
+                <div class="input-group">
+                    <label for="sim-koef">Koefisien :</label>
+                    <input type="text" id="sim-koef" placeholder="...">
+                </div>
+                <div class="input-group">
+                    <label for="sim-var">Variabel :</label>
+                    <input type="text" id="sim-var" placeholder="...">
+                </div>
+                <div class="input-group">
+                    <label for="sim-konst">Konstanta :</label>
+                    <input type="text" id="sim-konst" placeholder="...">
+                </div>
+                <button class="btn" onclick="cekSimulasi()">Cek Jawaban</button>
+                <div id="simulasi-feedback" class="feedback"></div>
+            </div>
+        </section>
+
+        <section id="game" class="section">
+            <h2>Game Aljabar: Tebak Jawaban</h2>
+            <div class="card-box">
+                <p style="font-size: 20px; font-weight: bold; margin-bottom: 15px;">Soal: Hitunglah hasil dari 4x + 3x = ... ?</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="cekGame(this, 'A')">A. 7x</button>
+                    <button class="option-btn" onclick="cekGame(this, 'B')">B. 12x</button>
+                    <button class="option-btn" onclick="cekGame(this, 'C')">C. 7</button>
+                    <button class="option-btn" onclick="cekGame(this, 'D')">D. 4x</button>
+                </div>
+                <div id="game-feedback" class="feedback"></div>
+            </div>
+        </section>
+
+        <section id="quiz" class="section">
+            <h2>Evaluasi / Quiz</h2>
+            <div id="quiz-container">
+                <div class="card-box">
+                    <p style="font-size: 18px; font-weight: bold;">Soal 1: Bentuk sederhana dari 6a + 2a adalah...</p>
+                    <div class="options-container">
+                        <button class="option-btn q-opt" onclick="pilihQuiz(this, 'A')">A. 8a</button>
+                        <button class="option-btn q-opt" onclick="pilihQuiz(this, 'B')">B. 12a</button>
+                        <button class="option-btn q-opt" onclick="pilihQuiz(this, 'C')">C. 8</button>
+                        <button class="option-btn q-opt" onclick="pilihQuiz(this, 'D')">D. 6a²</button>
+                    </div>
+                </div>
+                <button class="btn btn-success" id="btn-submit-quiz" onclick="hitungQuiz()">Kirim Jawaban</button>
+            </div>
+
+            <div id="quiz-result" style="display:none; margin-top: 20px;">
+                <div class="card-box" style="background: #eefdf4; border-left-color: var(--secondary);">
+                    <h3 id="quiz-score" style="color: var(--secondary); font-size: 24px;">Skor Kamu: 0</h3>
+                    <p id="quiz-pembahasan" style="margin-top: 10px; font-weight: 500;"></p>
+                </div>
+                <button class="btn" onclick="resetQuiz()">Ulangi Kuis</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Media Pembelajaran Aljabar Interaktif</p>
+    </footer>
+
+    <script>
+        // Fungsi untuk Navigasi Halaman Menu
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // Matikan semua status active pada tombol navigasi
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            // Tampilkan section yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+            // Aktifkan tombol navigasi yang sesuai
+            document.getElementById('nav-' + sectionId).classList.add('active');
+        }
+
+        // Fitur Klik Unsur Aljabar Muncul Penjelasan
+        function showExplanation(type, text) {
+            const fb = document.getElementById('materi-feedback');
+            fb.style.display = 'block';
+            fb.innerHTML = `<strong>Penjelasan:</strong> ${text}`;
+        }
+
+        // Fitur Validasi Simulasi Isian
+        function cekSimulasi() {
+            const koef = document.getElementById('sim-koef').value.trim();
+            const variable = document.getElementById('sim-var').value.trim().toLowerCase();
+            const konst = document.getElementById('sim-konst').value.trim();
+            const fb = document.getElementById('simulasi-feedback');
+
+            if (koef === '5' && variable === 'x' && konst === '8') {
+                fb.style.color = 'var(--secondary)';
+                fb.innerHTML = '✅ Benar! Hebat, kamu memahami strukturnya.';
+            } else {
+                fb.style.color = 'var(--accent)';
+                fb.innerHTML = '❌ Masih kurang tepat. Coba periksa kembali angkanya ya!';
+            }
+        }
+
+        // Fitur Validasi Game Pilihan Ganda
+        function cekGame(element, jawaban) {
+            const fb = document.getElementById('game-feedback');
+            // Reset semua tombol pilihan game
+            document.querySelectorAll('#game .option-btn').forEach(btn => {
+                btn.className = 'option-btn';
+            });
+
+            if (jawaban === 'A') {
+                element.classList.add('correct');
+                fb.style.color = 'var(--secondary)';
+                fb.innerHTML = 'Hebat! Jawaban kamu benar 🎉 <br><small>Pembahasan: Karena variabelnya sama-sama x, maka koefisiennya tinggal dijumlahkan (4 + 3 = 7x).</small>';
+            } else {
+                element.classList.add('wrong');
+                fb.style.color = 'var(--accent)';
+                fb.innerHTML = 'Ayo coba lagi! Ingat, penjumlahan aljabar hanya menjumlahkan koefisien suku sejenis.';
+            }
+        }
+
+        // Fitur Kuis / Evaluasi Otomatis
+        let jawabanQuiz = '';
+
+        function pilihQuiz(element, pilihan) {
+            // Reset pilihan kuis ke semula
+            document.querySelectorAll('.q-opt').forEach(btn => btn.className = 'option-btn q-opt');
+            // Tandai yang dipilih sementara
+            element.style.borderColor = 'var(--primary)';
+            jawabanQuiz = pilihan;
+        }
+
+        function hitungQuiz() {
+            if (jawabanQuiz === '') {
+                alert('Silakan pilih salah satu jawaban terlebih dahulu!');
+                return;
+            }
+
+            const container = document.getElementById('quiz-container');
+            const resultBox = document.getElementById('quiz-result');
+            const scoreText = document.getElementById('quiz-score');
+            const pembahasanText = document.getElementById('quiz-pembahasan');
+
+            // Kunci jawaban Quiz adalah A
+            if (jawabanQuiz === 'A') {
+                scoreText.innerHTML = 'Skor Kamu: 100 / 100 🌟';
+                pembahasanText.innerHTML = '<strong>Pembahasan:</strong> Jawabanmu BENAR. Suku 6a dan 2a adalah suku sejenis (memiliki variabel <i>a</i>). Hasil penyederhanaannya adalah (6 + 2)a = <strong>8a</strong>.';
+            } else {
+                scoreText.innerHTML = 'Skor Kamu: 0 / 100 💡';
+                scoreText.style.color = 'var(--accent)';
+                pembahasanText.innerHTML = '<strong>Pembahasan:</strong> Jawabanmu kurang tepat. Bentuk sederhana dari 6a + 2a adalah <strong>8a</strong>. Karena kedua suku sejenis, maka kamu hanya perlu menjumlahkan angka di depannya (6 + 2 = 8).';
+            }
+
+            // Animasi transisi ke hasil nilai
+            container.style.display = 'none';
+            resultBox.style.display = 'block';
+        }
+
+        function resetQuiz() {
+            jawabanQuiz = '';
+            document.querySelectorAll('.q-opt').forEach(btn => btn.className = 'option-btn q-opt');
+            document.getElementById('quiz-container').style.display = 'block';
+            document.getElementById('quiz-result').style.display = 'none';
+            document.getElementById('quiz-score').style.color = 'var(--secondary)';
+        }
+    </script>
+</body>
+</html> 
